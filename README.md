@@ -12,28 +12,40 @@ I ran A* on my username using [navgrid.h](https://github.com/srktnc/navgrid.h). 
 [Draw your own maze](https://srktnc.github.io/navgrid.h/) · [View the C code](./maze.c)
 
 <details>
-<summary>Run the maze locally</summary>
+<summary>Compare A*, Dijkstra and Jump Search</summary>
+
+All three found a 76-step path. The animation shows which cells each search expanded, played back at the same rate. It doesn’t measure runtime.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/compare-dark.svg">
+  <img src="./assets/compare-light.svg" width="100%" alt="Expanded cells on the same maze: A* 296, Dijkstra 358, Jump Search 129">
+</picture>
 
 Save [maze.c](./maze.c) and [navgrid.h](https://github.com/srktnc/navgrid.h/blob/v0.1.0/navgrid.h) in the same directory, then run
 
 ```sh
 cc -std=c99 maze.c -o maze
-./maze
+./maze --compare
 ```
 
-The output is the SVG polyline, one coordinate pair per cell from start to finish.
+Run `./maze` without arguments to print the coordinates of the orange line.
 
 </details>
 
 ### [Canto Canvas](https://github.com/srktnc/canto-canvas)
 
-I’m building a native UI toolkit on top of wgpu. I use it to build tools like this live shader graph and timeline editor.
+I’m writing a native UI toolkit in Rust with wgpu. Here’s the same toolkit running a live shader graph and a timeline editor.
 
 <a href="https://raw.githubusercontent.com/srktnc/canto-canvas/54d20f3d1484c5004f5348e27b7b00071460ac8b/docs/studio-prism.png"><img src="https://raw.githubusercontent.com/srktnc/canto-canvas/54d20f3d1484c5004f5348e27b7b00071460ac8b/docs/studio-prism.png" width="45%" alt="Canto material graph"></a> <a href="https://raw.githubusercontent.com/srktnc/canto-canvas/54d20f3d1484c5004f5348e27b7b00071460ac8b/docs/studio-evening.png"><img src="https://raw.githubusercontent.com/srktnc/canto-canvas/54d20f3d1484c5004f5348e27b7b00071460ac8b/docs/studio-evening.png" width="52.35%" alt="Canto Studio timeline editor"></a>
 
 ### [Wicked Engine](https://github.com/turanszkij/WickedEngine)
 
-One of my [editor patches](https://github.com/turanszkij/WickedEngine/pull/1836) lets you type `+=5` into the X field. If three objects start at `10, 25, -8`, they move to `15, 30, -3`. One undo puts them back.
+I added [relative edits](https://github.com/turanszkij/WickedEngine/pull/1836) to the transform inspector. Type `+=5` into X to move a selection without losing the spacing between objects. One undo puts them back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/move-dark.svg">
+  <img src="./assets/move-light.svg" width="100%" alt="Three local X positions change from −8, 10, 25 to −3, 15, 30 and back.">
+</picture>
 
 I also made [mesh optimization undoable](https://github.com/turanszkij/WickedEngine/pull/1833) and added [drag-and-drop parenting](https://github.com/turanszkij/WickedEngine/pull/1612).
 

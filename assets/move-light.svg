@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" role="img">
+<title>Local X +=5 moves the selected objects together. Undo restores the original positions.</title>
+<style>
+text {font-family:ui-monospace,Menlo,Consolas,monospace}
+.objects{animation:slide 7s infinite}
+.before{animation:off 7s infinite}
+.after{animation:on 7s infinite;opacity:0}
+@keyframes slide{0%,18%,89%,100%{transform:translateX(0)}34%,73%{transform:translateX(65px)}}
+@keyframes off{0%,24%,82%,100%{opacity:1}25%,81%{opacity:0}}
+@keyframes on{0%,24%,82%,100%{opacity:0}25%,81%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="900" height="144" rx="12" fill="#f4f7fa"/>
+<text x="32" y="51" fill="#56626d" font-size="20">Local X</text>
+<rect x="31" y="63" width="133" height="49" rx="7" fill="none" stroke="#56626d"/>
+<g font-size="25" text-anchor="middle" fill="#c5420f"><text class="before" x="98" y="96">+=5</text><text class="after" x="98" y="96">Undo</text></g>
+<path stroke="#56626d" stroke-width="1.5" d="M207 78H862 M439 65v26"/>
+<path stroke="#56626d" opacity=".6" d="M218 73v10M231 73v10M244 73v10M257 73v10M270 73v10M283 73v10M296 73v10M309 73v10M322 73v10M335 73v10M348 73v10M361 73v10M374 73v10M387 73v10M400 73v10M413 73v10M426 73v10M439 73v10M452 73v10M465 73v10M478 73v10M491 73v10M504 73v10M517 73v10M530 73v10M543 73v10M556 73v10M569 73v10M582 73v10M595 73v10M608 73v10M621 73v10M634 73v10M647 73v10M660 73v10M673 73v10M686 73v10M699 73v10M712 73v10M725 73v10M738 73v10M751 73v10M764 73v10M777 73v10M790 73v10M803 73v10M816 73v10M829 73v10M842 73v10M855 73v10"/>
+<g class="objects" text-anchor="middle" fill="#1a232c" font-size="23">
+<g transform="translate(335 0)"><g fill="#c5420f"><rect x="-13" y="65" width="26" height="26" rx="2"/></g><text y="45" class="before">-8</text><text y="45" class="after">-3</text></g>
+<g transform="translate(569 0)"><g fill="#c5420f"><circle cy="78" r="14"/></g><text y="45" class="before">10</text><text y="45" class="after">15</text></g>
+<g transform="translate(764 0)"><g fill="#c5420f"><path d="M0 61L17 92H-17Z"/></g><text y="45" class="before">25</text><text y="45" class="after">30</text></g>
+</g>
+</svg>
