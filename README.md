@@ -1,50 +1,34 @@
-<img src="./assets/horizon.svg" width="100%" alt="Serkan Tunç · Game developer working on graphics, engines and systems in Rust, C++, C# and C" />
-
-I build game engines, rendering tools, and native interfaces. I like digging into what happens between a line of code and a frame on screen, from **compiler internals** and **memory layout** to **shaders** and **GPU profiling**.
-
-[LinkedIn](https://www.linkedin.com/in/srktnc/) · [Package catalog](https://srktnc.github.io/homebrew-packages/) · [Open-source contributions](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Asrktnc+-user%3Asrktnc+is%3Amerged)
-
-## Projects you can try
-
-<a href="https://github.com/srktnc/canto-canvas"><img src="./assets/canto.svg" width="49%" alt="Canto Canvas · Rust UI engine" /></a> <a href="https://github.com/srktnc/navgrid.h"><img src="./assets/grid.svg" width="49%" alt="navgrid.h · C99 pathfinding" /></a>
-
-**[Canto Canvas](https://github.com/srktnc/canto-canvas)** brings declarative layouts, CSS, and GPU drawing to native Rust apps. I use it to explore visual editors and interactive 3D viewports. [Read the guide →](https://srktnc.github.io/canto-canvas/)
-
-**[navgrid.h](https://github.com/srktnc/navgrid.h)** fits four pathfinding methods into a single C header. Draw a maze and compare how many cells each algorithm visits. [Try the WebAssembly demo →](https://srktnc.github.io/navgrid.h/)
-
-## Inside Wicked Engine
-
-Why does a lighting grid need at least two probes per axis? The spacing calculation divides by the number of intervals, so even one probe leaves a zero denominator. [My DDGI fix](https://github.com/turanszkij/WickedEngine/pull/1830) keeps the last valid grid and handles empty scenes.
-
-I've also worked on [drag-and-drop parenting](https://github.com/turanszkij/WickedEngine/pull/1612), [relative transform expressions](https://github.com/turanszkij/WickedEngine/pull/1836), [searchable scene tabs](https://github.com/turanszkij/WickedEngine/pull/1832), and [undoable mesh optimization](https://github.com/turanszkij/WickedEngine/pull/1833).
-
-[Browse my merged Wicked Engine PRs →](https://github.com/turanszkij/WickedEngine/pulls?q=is%3Apr+author%3Asrktnc+is%3Amerged)
-
-## Developer tools
-
-| Project | What it helps you do | Try it |
-| --- | --- | --- |
-| [ScopeProfiler](https://github.com/srktnc/scopeprofiler) · C++ | Trace nested CPU work across threads | [Timeline](https://srktnc.github.io/scopeprofiler/) |
-| [TexBudget](https://github.com/srktnc/texbudget) · C++ | Estimate texture memory across mip levels and block formats | [Size guide](https://srktnc.github.io/texbudget/) |
-| [frametime.h](https://github.com/srktnc/frametime.h) · C | Measure frame pacing and missed budgets without heap allocation | [Header](https://github.com/srktnc/frametime.h/blob/main/frametime.h) |
-| [AssetGuard](https://github.com/srktnc/assetguard) · Rust | Find broken asset paths and duplicate Unity GUIDs | [crates.io](https://crates.io/crates/srktnc-assetguard) |
-| [GitPulse](https://github.com/srktnc/gitpulse) · Rust | Explore a Git repository's history offline | [Dashboard](https://srktnc.github.io/gitpulse/) |
-| [UnityDoctor](https://github.com/srktnc/unitydoctor) · C# | Check scenes, import settings, and assembly dependencies | [NuGet](https://www.nuget.org/packages/Srktnc.UnityDoctor) |
-| [BuildLens](https://github.com/srktnc/buildlens) · C# | Find which assets made a Unity build grow | [Treemap](https://srktnc.github.io/buildlens/) |
-| [APKScope](https://github.com/srktnc/apkscope) · Java | Compare compressed and unpacked APK entries | [Explorer](https://srktnc.github.io/apkscope/) |
-
-## What I'm exploring
-
-- **Graphics** · Shader compilation, GPU resource lifetimes, and frame pacing across Metal, Vulkan, and WebGPU.
-- **Language tools** · How parsers, intermediate representations, and compiler diagnostics shape the developer experience.
-- **Game development** · Building a shared command API so people and AI agents can edit the same scene, inspect changes, and run playtests.
-
-<details>
-<summary><strong>GitHub activity in 3D</strong></summary>
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-  <img src="./profile-3d-contrib/profile-season-animate.svg" alt="Serkan's GitHub activity over the past year" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/route-dark.svg">
+  <img src="./assets/route-light.svg" width="100%" alt="An A* path weaving through the letters SRKTNC">
 </picture>
 
-</details>
+# Serkan Tunç
+
+I’m a game developer working mostly in **Rust, C++ and C#**. I like building the tools I use to make games.
+
+I turned my username into a maze and ran A* on it with [navgrid.h](https://github.com/srktnc/navgrid.h). The orange line is the actual 76-step path. [See the C code](./maze.c) · [Draw your own maze](https://srktnc.github.io/navgrid.h/)
+
+### Canto Canvas
+
+I’m building a [native UI toolkit in Rust](https://github.com/srktnc/canto-canvas) with wgpu. Here it is running a material graph with a live shader preview and a timeline editor.
+
+<a href="https://github.com/srktnc/canto-canvas/blob/main/docs/studio.md"><img src="https://raw.githubusercontent.com/srktnc/canto-canvas/main/docs/studio-prism.png" width="45%" alt="Canto material graph"></a> <a href="https://github.com/srktnc/canto-canvas"><img src="https://raw.githubusercontent.com/srktnc/canto-canvas/main/docs/studio-evening.png" width="52.35%" alt="Canto Studio timeline editor"></a>
+
+### Wicked Engine
+
+One of my [editor patches](https://github.com/turanszkij/WickedEngine/pull/1836) lets you type `+=5` into the X field. If three objects start at `10, 25, -8`, they move to `15, 30, -3`. One undo puts them back.
+
+I also made [mesh optimization undoable](https://github.com/turanszkij/WickedEngine/pull/1833) and added [drag-and-drop parenting](https://github.com/turanszkij/WickedEngine/pull/1612).
+
+[All my merged changes →](https://github.com/turanszkij/WickedEngine/pulls?q=is%3Apr+author%3Asrktnc+is%3Amerged)
+
+### Small tools
+
+- [**frametime.h**](https://github.com/srktnc/frametime.h) — Frame times and percentiles in one C header.
+- [**TexBudget**](https://github.com/srktnc/texbudget) — Texture memory estimates including mipmaps.
+- [**BuildLens**](https://srktnc.github.io/buildlens/) — A treemap of what grew between two Unity builds.
+
+I’m also interested in shader compilers, memory allocators and how programming languages are built.
+
+[LinkedIn](https://www.linkedin.com/in/srktnc/) · [All packages](https://srktnc.github.io/homebrew-packages/) · [3D contribution graph](./profile-3d-contrib/profile-night-view.svg)
